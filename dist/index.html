@@ -1,9 +1,10 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><meta name="description" content="LG Office · editor de documentos, planillas y presentaciones"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>LG Office</title></head><body>
-<header class="top"><a class="brand" href="#" id="home" aria-label="Inicio LG Office"><span class="monogram"><i>L</i><b>G</b></span><span>OFFICE</span></a><div class="top-actions"><button id="open">Abrir archivo</button><button id="new" class="primary">＋ Nuevo</button></div></header>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#111827"><meta name="description" content="LG Office · editor de documentos, planillas y presentaciones"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>LG Office</title></head><body>
+<header class="top"><a class="brand" href="#" id="home" aria-label="Inicio LG Office"><span class="monogram"><i>L</i><b>G</b></span><span>OFFICE</span></a><div class="top-actions"><button id="open" title="Abrir archivo"><span aria-hidden="true" class="ui-symbol">↗</span> Abrir<span class="wide-only"> archivo</span></button><button id="new" class="primary"><span aria-hidden="true" class="ui-symbol">＋</span> Nuevo</button></div></header>
 <div id="tabs" class="tabs" hidden></div>
 <main id="main"></main>
 <footer><span id="status" role="status">Listo</span><button id="install" hidden>Instalar LG Office</button></footer>
-<input id="file" type="file" multiple accept=".xlsx,.xls,.csv,.ods,.docx,.txt,.pptx,.pdf" hidden>
+<input id="file" type="file" multiple accept=".xlsx,.xls,.csv,.tsv,.ods,.docx,.odt,.txt,.md,.pptx,.odp,.pdf" hidden>
 <dialog id="new-dialog"><form method="dialog"><div class="dialog-title"><h2>Nuevo archivo</h2><button value="cancel" aria-label="Cerrar">×</button></div><div id="choices" class="choices"></div></form></dialog>
 <dialog id="notice"><form method="dialog"><h2>LG Office</h2><p id="notice-text"></p><button class="primary">Entendido</button></form></dialog>
 <script type="module" src="app.js"></script></body></html>
+

@@ -17,6 +17,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Pruebas de interfaz y compatibilidad
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          node tests/interface.mjs
       - name: Paquete listo para Cloudflare
         uses: actions/upload-artifact@v4
         with:
