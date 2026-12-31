@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import * as XLSX from 'xlsx';
+import XLSXStyle from 'xlsx-js-style';
+import {Document,Packer,Paragraph,TextRun} from 'docx';
+import mammoth from 'mammoth';
+import pptxgen from 'pptxgenjs';
+import JSZip from 'jszip';
+import {PDFDocument,StandardFonts} from 'pdf-lib';
+import {readFile} from 'node:fs/promises';
+const wb=XLSX.utils.book_new();const sheet=XLSX.utils.aoa_to_sheet([['Nombre','Horas'],['A',12],['B',24]]);sheet.B4={t:'n',v:36,f:'SUM(B2:B3)',s:{font:{bold:true},fill:{patternType:'solid',fgColor:{rgb:'C7DDF8'}}}};sheet['!ref']='A1:B4';XLSX.utils.book_append_sheet(wb,sheet,'Servicios');const bytes=XLSXStyle.write(wb,{type:'array',bookType:'xlsx'});const out=XLSX.read(bytes,{type:'array',cellFormula:true});assert.equal(out.Sheets.Servicios.B4.f,'SUM(B2:B3)');assert.equal(out.Sheets.Servicios.B4.v,36);
+const doc=await Packer.toBuffer(new Document({sections:[{children:[new Paragraph({children:[new TextRun({text:'LG Office prueba',bold:true})]})]}]}));assert.match((await mammoth.convertToHtml({buffer:doc})).value,/LG Office prueba/);
+const p=new pptxgen();p.addSlide().addText('LG Office prueba',{x:1,y:1,w:8,h:1});const ppt=await p.write({outputType:'nodebuffer'});const z=await JSZip.loadAsync(ppt);assert.match(await z.file('ppt/slides/slide1.xml').async('text'),/LG Office prueba/);
+const pdf=await PDFDocument.create();const page=pdf.addPage();page.drawText('LG Office prueba',{font:await pdf.embedFont(StandardFonts.Helvetica)});assert.equal((await PDFDocument.load(await pdf.save())).getPageCount(),1);
+const manifest=JSON.parse(await readFile('dist/manifest.webmanifest','utf8'));assert.equal(manifest.orientation,'any');for(const icon of manifest.icons)await readFile('dist/'+icon.src);
+console.log('XLSX, DOCX, PPTX y PDF: archivos válidos y lectura verificada. Manifest: correcto.');

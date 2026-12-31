@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {copyFile, readFile, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+await build({entryPoints:['src/app.js'],bundle:true,minify:true,outfile:'dist/app.js',platform:'browser',format:'esm'});
+await copyFile('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs','dist/pdf.worker.min.mjs');
+const files=['app.js','index.html','style.css','pdf.worker.min.mjs','manifest.webmanifest','icon-192.png','icon-512.png'];
+const hash=createHash('sha256');
+for(const file of files)hash.update(await readFile('dist/'+file));
+const sw=await readFile('dist/sw.js','utf8');
+await writeFile('dist/sw.js',sw.replace(/lg-office-v[\w-]+/,"lg-office-v"+hash.digest('hex').slice(0,12)));

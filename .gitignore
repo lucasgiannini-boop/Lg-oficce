@@ -1,0 +1,6 @@
+node_modules/
+*.log
+
+# Archivos generados al compilar
+dist/app.js
+dist/pdf.worker.min.mjs
